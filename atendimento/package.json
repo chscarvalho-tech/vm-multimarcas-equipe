@@ -1,0 +1,19 @@
+{
+  "name": "vm-atendimento",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Atendimento de WhatsApp da VM Multimarcas (WA-AKG + Claude Code): responde clientes, qualifica, passa para o vendedor, com painel.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "registrar-webhook": "node scripts/registrar-webhook.js",
+    "cli": "node cli.js"
+  },
+  "dependencies": {},
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "^0.134.0"
+  }
+}

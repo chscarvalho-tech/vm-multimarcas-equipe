@@ -1,0 +1,69 @@
+{
+  "sistema": [
+    {
+      "id": "ligar-equipe",
+      "nome": "Ligar a equipe quando o computador ligar",
+      "explicacao": "Liga o painel, o atendimento do WhatsApp e o túnel sozinho, sem ninguém precisar abrir nada.",
+      "quando": { "tipo": "inicio" },
+      "comando": ["ferramentas/servicos.mjs", "iniciar"]
+    },
+    {
+      "id": "publicar-fila",
+      "nome": "Publicar posts agendados",
+      "explicacao": "A cada 10 minutos confere a fila do /agendar e publica no Instagram o que chegou a hora.",
+      "quando": { "tipo": "minutos", "a_cada": 10 },
+      "comando": ["meta/processar-fila.mjs"]
+    }
+  ],
+  "sugestoes": [
+    {
+      "id": "resumo-do-dia",
+      "nome": "Resumo do dia do WhatsApp",
+      "explicacao": "Todo fim de tarde: quantas pessoas chamaram, quem está quente esperando o vendedor, perguntas que o bot não soube responder.",
+      "padrao": { "tipo": "diario", "hora": "18:00", "dias": ["SEG", "TER", "QUA", "QUI", "SEX", "SAB"] },
+      "prompt": "Atuando como Supervisor de Atendimento (.claude/agents/supervisor-atendimento.md): rode `node atendimento/cli.js resumo 1`, `node atendimento/cli.js leads quentes`, `node atendimento/cli.js leads humano` e `node atendimento/cli.js lacunas`. Escreva um resumo do dia em até 15 linhas, simples, para o dono da loja: quantos contatos, quem está esperando um vendedor (nome, carro, o que falta), e as perguntas sem resposta com uma sugestão de resposta para cada. Salve em admin/relatorios/<AAAA-MM-DD>-resumo-whatsapp.md. Não envie mensagem a ninguém."
+    },
+    {
+      "id": "pauta-da-semana",
+      "nome": "Pauta de posts da semana",
+      "explicacao": "Toda segunda cedo: um plano de 5 posts para a semana usando os carros do estoque e as datas do mês.",
+      "padrao": { "tipo": "semanal", "hora": "07:30", "dias": ["SEG"] },
+      "prompt": "Atuando como Estrategista de Conteúdo (.claude/agents/estrategista.md): leia conhecimento/ e estoque/carros.json e monte a pauta da semana: 5 posts (dia, formato, carro ou tema, gancho de até 10 palavras, objetivo). Priorize carros parados há mais tempo e datas do mês (conhecimento/02-publico-e-mercado.md). Não use nada marcado ⚠ A CONFIRMAR. Salve em marketing/<AAAA-MM-DD>-pauta-semana/pauta.md com status.md 'aguardando aprovação'. Não crie peças nem agende nada."
+    },
+    {
+      "id": "carros-parados",
+      "nome": "Alerta de carro parado",
+      "explicacao": "Toda segunda: lista os carros há mais de 30 dias no estoque e sugere o que fazer (post, vídeo, ajuste de preço para o dono decidir).",
+      "padrao": { "tipo": "semanal", "hora": "08:00", "dias": ["SEG"] },
+      "prompt": "Atuando como Gestor de Estoque (.claude/agents/gestor-estoque.md): leia estoque/carros.json e liste os carros disponíveis com entrou_em há mais de 30 dias (ou sem data). Para cada um, sugira 1 ação de marketing concreta e, só como pergunta ao dono, se vale rever o preço. Salve em admin/relatorios/<AAAA-MM-DD>-carros-parados.md. Não mude preço nem status de nada."
+    },
+    {
+      "id": "resultados-instagram",
+      "nome": "Resultado dos posts da semana",
+      "explicacao": "Toda sexta: o que funcionou no Instagram (alcance, salvamentos, comentários) e o que repetir.",
+      "padrao": { "tipo": "semanal", "hora": "17:00", "dias": ["SEX"] },
+      "prompt": "Atuando como Pesquisador de Mercado & Growth (.claude/agents/pesquisador.md): use a ferramenta resultados_recentes do MCP meta-publicador (limite 15). Compare os posts dos últimos 7 dias, diga em linguagem simples os 2 que mais funcionaram e por quê, o que não funcionou, e 3 recomendações para a próxima semana. Salve em admin/relatorios/<AAAA-MM-DD>-resultados-instagram.md. Se o Instagram não estiver conectado, escreva isso no relatório e pare."
+    },
+    {
+      "id": "pos-venda",
+      "nome": "Lembretes de pós-venda",
+      "explicacao": "Todo dia: quem comprou há 7, 30, 90 e 365 dias, com a mensagem pronta para o vendedor mandar (pedir avaliação no Google, indicação, revisão).",
+      "padrao": { "tipo": "diario", "hora": "09:00", "dias": ["SEG", "TER", "QUA", "QUI", "SEX"] },
+      "prompt": "Atuando como CRM & Pós-venda (.claude/agents/crm-pos-venda.md): leia admin/clientes.csv. Liste quem completa hoje 7, 30, 90 ou 365 dias da compra e escreva para cada um uma mensagem curta de WhatsApp no tom de conhecimento/03-tom-de-voz.md (7 dias: tudo certo com o carro?; 30: pedir avaliação no Google; 90: pedir indicação; 365: lembrar revisão e oferecer troca). Salve em admin/relatorios/<AAAA-MM-DD>-pos-venda.md. Não envie nada. Se não houver ninguém, escreva 'ninguém hoje'."
+    },
+    {
+      "id": "campanha-do-mes",
+      "nome": "Campanha do mês",
+      "explicacao": "Todo dia 1º: uma ideia de campanha para o mês (13º salário, IPVA, restituição do IR, Dia dos Pais...) com 3 posts e 1 vídeo sugeridos.",
+      "padrao": { "tipo": "mensal", "hora": "08:00", "dia_do_mes": 1 },
+      "prompt": "Atuando como Estrategista de Conteúdo (.claude/agents/estrategista.md): leia conhecimento/02-publico-e-mercado.md (calendário do setor) e o estoque. Proponha a campanha do mês: tema, ângulo, 3 posts e 1 roteiro curto de Reels, sem prometer nada marcado ⚠ A CONFIRMAR. Salve em marketing/<AAAA-MM-DD>-campanha-do-mes/brief.md com status 'aguardando aprovação'."
+    },
+    {
+      "id": "lacunas-semana",
+      "nome": "Perguntas sem resposta da semana",
+      "explicacao": "Todo sábado: junta as perguntas que o WhatsApp não soube responder e pergunta ao dono só o que falta, para o bot aprender.",
+      "padrao": { "tipo": "semanal", "hora": "12:00", "dias": ["SAB"] },
+      "prompt": "Atuando como Supervisor de Atendimento (.claude/agents/supervisor-atendimento.md): rode `node atendimento/cli.js lacunas`. Agrupe as perguntas parecidas, indique em qual arquivo de conhecimento/ cada resposta deve entrar e escreva as perguntas para o dono responder (uma linha cada). Salve em admin/relatorios/<AAAA-MM-DD>-perguntas-para-o-dono.md."
+    }
+  ]
+}

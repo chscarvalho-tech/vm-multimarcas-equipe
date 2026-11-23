@@ -1,0 +1,57 @@
+{
+  "etapas": [
+    { "id": "novo", "nome": "Novo contato", "tipo": "ativa", "objetivo": "Cumprimentar, se apresentar como assistente virtual da VM e descobrir o nome e o que a pessoa procura. Se ela já perguntou de um carro, responder primeiro sobre o carro." },
+    { "id": "interesse", "nome": "Procurando carro", "tipo": "ativa", "objetivo": "Entender o carro que serve (modelo ou tipo, faixa de preço, câmbio) e oferecer até 3 opções do estoque disponível. Perguntar como pretende pagar e se tem carro na troca, uma coisa por vez." },
+    { "id": "negociacao", "nome": "Pronto para negociar", "tipo": "ativa", "objetivo": "Já escolheu um ou dois carros e sabe como vai pagar. Convidar para ver o carro na loja (dia e período) ou passar para o vendedor simular o financiamento ou avaliar a troca." },
+    { "id": "nutricao", "nome": "Ainda não é a hora", "tipo": "ativa", "objetivo": "Tem interesse, mas vai comprar mais para frente ou está juntando a entrada. Manter a porta aberta, dizer que o estoque muda toda semana e combinar de avisar quando chegar um carro no perfil." },
+    { "id": "encaminhado", "nome": "Com o vendedor", "tipo": "humano", "objetivo": "Cliente passado para uma pessoa da loja. O bot não conduz mais." },
+    { "id": "desqualificado", "nome": "Fora do perfil", "tipo": "final", "objetivo": "Procura algo que a loja não oferece (carro zero, caminhão, peças) ou não é cliente (fornecedor, vaga). Encerrar com educação." },
+    { "id": "ganho", "nome": "Comprou", "tipo": "final", "manual": true, "objetivo": "Fechou negócio." },
+    { "id": "perdido", "nome": "Não comprou", "tipo": "final", "manual": true, "objetivo": "Desistiu ou comprou em outro lugar." }
+  ],
+  "campos": [
+    { "id": "nome", "rotulo": "Nome", "descricao": "Primeiro nome." },
+    { "id": "carro_interesse", "rotulo": "Carro de interesse", "descricao": "Carro do estoque que a pessoa quer (use o id do estoque quando souber, ex.: gol-2017) ou o tipo/modelo que procura." },
+    { "id": "faixa_preco", "rotulo": "Faixa de preço", "descricao": "Quanto quer gastar no total ou na parcela." },
+    { "id": "pagamento", "rotulo": "Forma de pagamento", "descricao": "À vista, financiado, troca + volta, consórcio." },
+    { "id": "entrada", "rotulo": "Entrada", "descricao": "Valor que tem de entrada, se financiar." },
+    { "id": "troca", "rotulo": "Carro na troca", "descricao": "Modelo, ano e km do carro que quer dar na troca, ou 'não tem'." },
+    { "id": "renda", "rotulo": "Renda aproximada", "descricao": "Só se a pessoa quiser simular financiamento e disser espontaneamente. Nunca pedir CPF." },
+    { "id": "quando", "rotulo": "Quando quer comprar", "descricao": "Esta semana, este mês, mais para frente." },
+    { "id": "visita", "rotulo": "Visita combinada", "descricao": "Dia e período em que disse que vem à loja." },
+    { "id": "cidade", "rotulo": "Cidade", "descricao": "Onde mora (Marília ou região)." }
+  ],
+  "criterios": [
+    { "id": "carro_no_estoque", "peso": 30, "descricao": "Quer um carro que está disponível no estoque, ou aceitou uma das opções oferecidas." },
+    { "id": "pagamento_viavel", "peso": 25, "descricao": "Tem como pagar: à vista, entrada para financiar ou carro na troca compatível com o valor." },
+    { "id": "compra_proxima", "peso": 20, "descricao": "Pretende comprar em até 30 dias." },
+    { "id": "aceita_visita", "peso": 15, "descricao": "Aceitou vir à loja ou quer falar com o vendedor." },
+    { "id": "engajado", "peso": 10, "descricao": "Responde com interesse e dá detalhes." }
+  ],
+  "faixas": { "quente": 70, "morno": 40 },
+  "regras_transferencia": [
+    "O cliente pede para falar com uma pessoa ou com o vendedor.",
+    "Quer simular financiamento com os dados dele (o vendedor faz a ficha).",
+    "Mandou dados ou fotos do carro para avaliar na troca (só o vendedor dá valor).",
+    "Combinou visita, test drive ou reserva do carro.",
+    "Pede desconto, contraproposta ou condição fora do que está na base.",
+    "Reclamação, garantia, documento, transferência ou problema com carro já comprado.",
+    "Pergunta decisiva que a base não responde ou que está marcada como a confirmar."
+  ],
+  "regras_desqualificacao": [
+    "Procura carro zero, caminhão, moto (se a loja não vender), peça ou serviço de oficina.",
+    "É fornecedor, vendedor de serviço, candidato a vaga ou spam."
+  ],
+  "destinos": [
+    { "id": "vendas", "nome": "Vendedor", "whatsapp": "", "quando": "Simulação, visita, test drive, reserva, negociação e avaliação de troca." },
+    { "id": "pos_venda", "nome": "Pós-venda / documentação", "whatsapp": "", "quando": "Quem já comprou: garantia, documento, transferência, reclamação." }
+  ],
+  "materiais": [
+    { "id": "localizacao", "nome": "Localização da loja", "tipo": "link", "url": "", "legenda": "VM Multimarcas · Av. Santo Antônio, 2579, Somenzari, Marília-SP", "quando": "o cliente pergunta onde fica ou combina visita." }
+  ],
+  "followups": [
+    { "apos_horas": 3, "etapas": ["novo", "interesse"], "mensagem": "Oi {nome|}! Conseguiu ver minha mensagem? Se quiser, te mando outras opções." },
+    { "apos_horas": 24, "etapas": ["interesse", "negociacao"], "mensagem": "{nome|Oi}, o {carro_interesse|carro que você viu} ainda está aqui na loja. Quer passar para ver de perto ou prefere que o vendedor te chame?" },
+    { "apos_horas": 96, "etapas": ["negociacao", "nutricao"], "mensagem": "{nome|Oi}, o estoque da VM muda toda semana. Quer que eu te avise quando chegar carro no seu perfil? É só responder SIM." }
+  ]
+}

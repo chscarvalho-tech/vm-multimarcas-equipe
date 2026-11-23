@@ -1,0 +1,60 @@
+{
+  "empresa": "VM Multimarcas",
+  "setores": [
+    {
+      "id": "marketing",
+      "nome": "Marketing",
+      "comando": "/marketing",
+      "resumo": "Ideias, roteiros, posts estáticos, carrosséis, stories e calendário, na voz da loja.",
+      "agentes": ["estrategista", "redator", "social-media", "designer", "pesquisador"],
+      "conhecimento": ["01-marca-e-loja.md", "02-publico-e-mercado.md", "03-tom-de-voz.md", "04-identidade-visual.md"],
+      "exemplos": ["/marketing carrossel com 3 carros até 35 mil", "/marketing chegou carro", "/marketing ideias para a semana"]
+    },
+    {
+      "id": "video",
+      "nome": "Vídeo",
+      "comando": "/video",
+      "resumo": "Reels com motion e legenda animada: tour do carro, entrega de chave, carro do dia. Do roteiro ao MP4.",
+      "agentes_video": ["video", "roteirista", "diretor", "narrador", "montador", "animador", "finalizador"],
+      "conhecimento": ["03-tom-de-voz.md", "04-identidade-visual.md"],
+      "exemplos": ["/video tour de 30 s do Civic 2010", "/video legendar o vídeo que gravei", "/video carro do dia em 15 s"]
+    },
+    {
+      "id": "publicacao",
+      "nome": "Publicação",
+      "comando": "/agendar",
+      "comando_extra": "/anuncios",
+      "resumo": "Agenda no Instagram e no Facebook pelo conector da Meta e cuida dos anúncios pagos.",
+      "agentes": ["publicador-meta", "gestor-trafego"],
+      "conhecimento": ["03-tom-de-voz.md"],
+      "exemplos": ["/agendar o carrossel de ontem para quinta 19h", "/agendar ver o que está agendado", "/anuncios como estão os anúncios"]
+    },
+    {
+      "id": "estoque",
+      "nome": "Estoque",
+      "comando": "/estoque",
+      "resumo": "Cadastro de carros com fotos, preço, reservado/vendido e anúncios para OLX, Mobiauto e Webmotors.",
+      "agentes": ["gestor-estoque"],
+      "conhecimento": ["06-estoque.md"],
+      "exemplos": ["/estoque chegou um Onix 2019", "/estoque vendi o Gol 2012", "/estoque anúncio do Sandero"]
+    },
+    {
+      "id": "atendimento",
+      "nome": "Atendimento",
+      "comando": "/atendimento",
+      "resumo": "A Vitória responde o WhatsApp da loja, qualifica e passa o cliente pronto para o vendedor.",
+      "agentes": ["assistente-whatsapp", "supervisor-atendimento"],
+      "conhecimento": ["01-marca-e-loja.md", "03-tom-de-voz.md", "05-regras-comerciais.md", "06-estoque.md", "07-perguntas-frequentes.md", "08-equipe-e-contatos.md"],
+      "exemplos": ["/atendimento conectar o WhatsApp", "/atendimento como foi a semana", "/atendimento perguntas sem resposta"]
+    },
+    {
+      "id": "admin",
+      "nome": "Administrativo",
+      "comando": "/admin",
+      "resumo": "Margem por carro, giro do estoque, clientes e pós-venda, documentos e pendências.",
+      "agentes": ["operacoes", "financeiro-loja", "crm-pos-venda", "documentos"],
+      "conhecimento": ["05-regras-comerciais.md", "08-equipe-e-contatos.md"],
+      "exemplos": ["/admin registrar venda do Prisma", "/admin margem do mês", "/admin pós-venda de hoje"]
+    }
+  ]
+}

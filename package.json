@@ -1,0 +1,20 @@
+{
+  "name": "vm-multimarcas-equipe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Equipe de agentes de IA da VM Multimarcas (Claude Code): marketing, vídeo, estoque, atendimento no WhatsApp e administrativo.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "painel": "node painel/servidor.mjs",
+    "fila": "node meta/processar-fila.mjs",
+    "pendencias": "node ferramentas/pendencias.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.0",
+    "playwright": "^1.65.1"
+  }
+}

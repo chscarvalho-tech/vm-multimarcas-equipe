@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipe VM Multimarcas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F3EF; --surface: #FFFFFF; --surface-2: #ECEAE4; --border: #DEDBD2;
+  --text: #16191D; --muted: #5C636B; --faint: #8A9098;
+  --accent: #C99600; --accent-ink: #16191D; --accent-soft: #F6E9BF;
+  --ok: #1E7F4F; --ok-soft: #DDF1E6; --warn: #A25B00; --warn-soft: #FBE7CC; --err: #B42335; --err-soft: #F8DADE;
+  --shadow: 0 1px 2px rgba(0,0,0,.06), 0 6px 18px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1116; --surface: #161A21; --surface-2: #1E242C; --border: #2A313B;
+    --text: #F2F2EE; --muted: #A9B0B8; --faint: #7A838D;
+    --accent: #F2B705; --accent-ink: #0E1116; --accent-soft: #3A2F0B;
+    --ok: #4CC98A; --ok-soft: #12301F; --warn: #F0A54A; --warn-soft: #3A2810; --err: #F07080; --err-soft: #3A1419;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1116; --surface: #161A21; --surface-2: #1E242C; --border: #2A313B;
+  --text: #F2F2EE; --muted: #A9B0B8; --faint: #7A838D;
+  --accent: #F2B705; --accent-ink: #0E1116; --accent-soft: #3A2F0B;
+  --ok: #4CC98A; --ok-soft: #12301F; --warn: #F0A54A; --warn-soft: #3A2810; --err: #F07080; --err-soft: #3A1419;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.25);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 Inter, system-ui, sans-serif; }
+a { color: inherit; }
+.app { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
+aside { background: var(--surface); border-right: 1px solid var(--border); padding: 20px 12px; position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+.marca { font-family: 'Archivo Black', Inter, sans-serif; font-size: 20px; letter-spacing: .5px; padding: 4px 12px 2px; }
+.marca small { display: block; font: 500 12px Inter, sans-serif; color: var(--muted); letter-spacing: 0; }
+.selo { display: inline-block; background: var(--accent); color: var(--accent-ink); font: 700 11px Inter; padding: 2px 8px; margin: 6px 12px 14px; clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%); }
+nav a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-radius: 8px; color: var(--muted); text-decoration: none; font-weight: 500; }
+nav a:hover { background: var(--surface-2); color: var(--text); }
+nav a.on { background: var(--accent-soft); color: var(--text); font-weight: 600; }
+nav .sep { height: 1px; background: var(--border); margin: 10px 8px; }
+.cont { font: 700 11px Inter; background: var(--warn-soft); color: var(--warn); padding: 1px 7px; border-radius: 999px; }
+main { padding: 28px 32px 80px; max-width: 1180px; width: 100%; }
+h1 { font-family: 'Archivo Black', Inter, sans-serif; font-weight: 400; font-size: 28px; margin: 0 0 4px; letter-spacing: .2px; }
+h2 { font-size: 17px; margin: 0 0 12px; }
+h3 { font-size: 15px; margin: 0 0 6px; }
+.sub { color: var(--muted); margin: 0 0 22px; max-width: 70ch; }
+.grid { display: grid; gap: 16px; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); }
+.card.link { cursor: pointer; transition: border-color .15s, transform .15s; text-decoration: none; display: block; }
+.card.link:hover { border-color: var(--accent); transform: translateY(-1px); }
+.kpi .n { font-family: 'Archivo Black', Inter, sans-serif; font-size: 30px; line-height: 1.1; }
+.kpi .l { color: var(--muted); font-size: 13px; }
+.cmd { font: 600 13px ui-monospace, 'Cascadia Mono', Consolas, monospace; background: var(--surface-2); padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+.muted { color: var(--muted); } .faint { color: var(--faint); font-size: 13px; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.spread { justify-content: space-between; }
+.badge { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.badge.ok { background: var(--ok-soft); color: var(--ok); } .badge.warn { background: var(--warn-soft); color: var(--warn); } .badge.err { background: var(--err-soft); color: var(--err); } .badge.acc { background: var(--accent-soft); color: var(--text); }
+.btn { font: 600 14px Inter; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+.btn:hover { border-color: var(--text); }
+.btn.pri { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.sm { padding: 4px 10px; font-size: 13px; }
+.btn:disabled { opacity: .55; cursor: wait; }
+input, textarea, select { font: 14px Inter; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; width: 100%; }
+textarea { resize: vertical; min-height: 90px; }
+textarea.editor { font: 13px/1.55 ui-monospace, Consolas, monospace; min-height: 420px; }
+label { font-weight: 600; font-size: 13px; display: block; margin: 10px 0 4px; }
+.agente { border-top: 1px solid var(--border); padding: 12px 0; }
+.agente:first-child { border-top: 0; padding-top: 0; }
+.pend { border-left: 3px solid var(--warn); background: var(--warn-soft); padding: 8px 12px; border-radius: 0 8px 8px 0; margin: 8px 0; }
+.pend .t { font-size: 13px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 8px; border-bottom: 1px solid var(--border); }
+td { padding: 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.tabela { overflow-x: auto; }
+.thumbs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.thumbs img { width: 64px; height: 80px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-weight: 600; z-index: 50; max-width: 90vw; }
+.err { background: var(--err-soft); color: var(--err); padding: 10px 12px; border-radius: 8px; }
+.ok-box { background: var(--ok-soft); color: var(--ok); padding: 10px 12px; border-radius: 8px; }
+.pergunta { position: fixed; right: 20px; bottom: 20px; z-index: 40; }
+.pergunta .abrir { box-shadow: var(--shadow); }
+.painel-p { position: fixed; right: 20px; bottom: 74px; width: min(420px, calc(100vw - 32px)); max-height: 70vh; display: flex; flex-direction: column; gap: 10px; z-index: 40; }
+.painel-p .resp { white-space: pre-wrap; overflow-y: auto; max-height: 40vh; font-size: 14px; }
+.hidden { display: none !important; }
+.vazio { color: var(--faint); padding: 14px 0; }
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; }
+  aside { position: static; height: auto; flex-direction: row; flex-wrap: wrap; padding: 12px; }
+  aside nav { display: flex; flex-wrap: wrap; gap: 4px; }
+  nav .sep, .selo { display: none; }
+  main { padding: 20px 16px 90px; }
+  .g2, .g3, .g4 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="marca">VM MULTIMARCAS<small>Equipe de IA · Marília-SP</small></div>
+    <span class="selo">PAINEL DA EQUIPE</span>
+    <nav id="nav">
+      <a href="#/" data-v="">Equipe</a>
+      <a href="#/setor/marketing" data-v="setor/marketing">Marketing</a>
+      <a href="#/setor/video" data-v="setor/video">Vídeo</a>
+      <a href="#/setor/publicacao" data-v="setor/publicacao">Publicação</a>
+      <a href="#/setor/estoque" data-v="setor/estoque">Estoque</a>
+      <a href="#/setor/atendimento" data-v="setor/atendimento">Atendimento</a>
+      <a href="#/setor/admin" data-v="setor/admin">Administrativo</a>
+      <div class="sep"></div>
+      <a href="#/base" data-v="base">Base da loja <span class="cont hidden" id="n-pend"></span></a>
+      <a href="#/carros" data-v="carros">Carros</a>
+      <a href="#/publicacoes" data-v="publicacoes">Publicações</a>
+      <a href="#/tarefas" data-v="tarefas">Tarefas programadas</a>
+      <a href="#/conexoes" data-v="conexoes">Conexões</a>
+    </nav>
+  </aside>
+  <main id="main"><p class="muted">Carregando…</p></main>
+</div>
+
+<div class="pergunta">
+  <button class="btn pri abrir" id="p-abrir">Perguntar à equipe</button>
+</div>
+<div class="card painel-p hidden" id="p-painel">
+  <div class="row spread"><b>Perguntar à equipe</b><button class="btn sm" id="p-fechar">Fechar</button></div>
+  <div class="faint">A equipe responde com o que sabe da loja (arquivos da base). Não muda nada.</div>
+  <textarea id="p-texto" rows="3" placeholder="Ex.: Quais carros temos até 30 mil? O que falta a Vitória saber?"></textarea>
+  <div class="row"><button class="btn pri" id="p-enviar">Perguntar</button><span class="faint" id="p-status"></span></div>
+  <div class="resp" id="p-resp"></div>
+</div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const real = (v) => v == null ? '—' : v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+const quando = (iso) => new Date(iso).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+const arq = (c) => `/api/arquivo?caminho=${encodeURIComponent(c)}`;
+let V = null;
+
+async function api(metodo, url, corpo, bruto) {
+  const r = await fetch(url, { method: metodo, headers: { 'X-Painel': '1', ...(bruto ? {} : { 'Content-Type': 'application/json' }) }, body: bruto ?? (corpo ? JSON.stringify(corpo) : undefined) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.erro || `Erro ${r.status}`);
+  return j;
+}
+function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 3800); }
+const ocupado = (fn) => async (ev) => { const b = ev.currentTarget; b.disabled = true; try { await fn(ev); } catch (e) { toast(e.message); } b.disabled = false; };
+
+async function carregarVisao() {
+  V = await api('GET', '/api/visao');
+  const n = V.pendencias.total;
+  $('#n-pend').textContent = n; $('#n-pend').classList.toggle('hidden', !n);
+  return V;
+}
+
+// ---------- roteamento ----------
+async function rotear() {
+  const h = location.hash.replace(/^#\/?/, '');
+  document.querySelectorAll('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.v === h));
+  const [v, id] = h.split('/');
+  const fn = { '': vEquipe, setor: () => vSetor(id), base: vBase, carros: vCarros, publicacoes: vPublicacoes, tarefas: vTarefas, conexoes: vConexoes }[v] || vEquipe;
+  try { await fn(); } catch (e) { $('#main').innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', rotear);
+
+// ---------- equipe ----------
+async function vEquipe() {
+  await carregarVisao();
+  const p = V.pendencias;
+  const avisos = [];
+  if (!V.instalacao.concluida) avisos.push(`<div class="pend"><b>Instalação não concluída.</b> <span class="t">No Claude Code, digite <span class="cmd">/instalar</span>.</span></div>`);
+  if (p.total) avisos.push(`<div class="pend"><b>${p.total} informações da loja para confirmar.</b> <span class="t">Responda em <a href="#/base">Base da loja</a> ou digite <span class="cmd">/marca</span> no Claude Code. Até lá, a equipe não usa esses dados.</span></div>`);
+  if (V.novidades) avisos.push(`<div class="pend" style="border-color:var(--accent);background:var(--accent-soft)"><b>${V.novidades} novidade(s) enviada(s) pelo painel.</b> <span class="t">O Claude incorpora na base na próxima conversa.</span></div>`);
+  $('#main').innerHTML = `
+    <h1>Sua equipe</h1>
+    <p class="sub">Seis setores trabalhando para a VM Multimarcas. Cada um abre com um comando no Claude Code. Clique num setor para ver quem faz o quê e acrescentar informação.</p>
+    ${avisos.join('')}
+    <div class="grid g4" style="margin:18px 0 24px">
+      <div class="card kpi"><div class="n">${V.estoque.disponiveis}</div><div class="l">carros disponíveis</div></div>
+      <div class="card kpi"><div class="n">${V.fila.agendados}</div><div class="l">publicações agendadas</div></div>
+      <div class="card kpi"><div class="n">${p.total}</div><div class="l">informações a confirmar</div></div>
+      <div class="card kpi"><div class="n">${V.tarefas}</div><div class="l">tarefas programadas</div></div>
+    </div>
+    <div class="grid g3">
+      ${V.setores.map((s) => `
+        <a class="card link" href="#/setor/${s.id}">
+          <div class="row spread"><h2 style="margin:0">${esc(s.nome)}</h2><span class="cmd">${esc(s.comando)}</span></div>
+          <p class="muted" style="margin:8px 0 10px">${esc(s.resumo)}</p>
+          <div class="faint">${s.agentes.length} agente(s): ${s.agentes.map((a) => esc(a.nome.replace(/\s*\(.*$/, ''))).join(', ')}</div>
+        </a>`).join('')}
+    </div>
+    <h2 style="margin-top:30px">Trabalhos recentes</h2>
+    <div class="card">${V.recentes.length ? recentes(V.recentes) : '<div class="vazio">Nada ainda. Comece com <span class="cmd">/marketing</span>.</div>'}</div>`;
+}
+
+function recentes(lista) {
+  return lista.map((r) => `
+    <div class="agente">
+      <div class="row spread"><b>${esc(r.titulo)}</b><span class="badge ${r.tipo === 'relatorio' ? '' : r.total && r.feitos === r.total ? 'ok' : 'warn'}">${r.tipo === 'relatorio' ? 'relatório' : r.total ? `${r.feitos}/${r.total} etapas` : r.tipo}</span></div>
+      <div class="faint">${esc(r.caminho)}${r.proximo ? ` · próximo: ${esc(r.proximo)}` : ''}</div>
+      ${r.finais?.length ? `<div class="thumbs">${r.finais.filter((f) => /\.(png|jpe?g)$/i.test(f)).slice(0, 8).map((f) => `<a href="${arq(f)}" target="_blank"><img src="${arq(f)}" alt=""></a>`).join('')}</div>` : ''}
+    </div>`).join('');
+}
+
+// ---------- setor ----------
+async function vSetor(id) {
+  if (!V) await carregarVisao();
+  const s = V.setores.find((x) => x.id === id);
+  if (!s) return vEquipe();
+  const base = await api('GET', '/api/conhecimento');
+  const arqs = base.arquivos.filter((a) => s.conhecimento.includes(a.nome));
+  const pend = arqs.flatMap((a) => a.itens.map((i) => ({ ...i, arquivo: a.nome })));
+  const rec = V.recentes.filter((r) => (id === 'video' ? r.tipo === 'video' : id === 'marketing' ? r.tipo === 'marketing' : id === 'admin' || id === 'atendimento' ? r.tipo === 'relatorio' : false));
+  $('#main').innerHTML = `
+    <div class="row spread"><h1>${esc(s.nome)}</h1><div class="row"><span class="cmd">${esc(s.comando)}</span>${s.comando_extra ? `<span class="cmd">${esc(s.comando_extra)}</span>` : ''}</div></div>
+    <p class="sub">${esc(s.resumo)}</p>
+    <div class="grid g2">
+      <div class="card">
+        <h2>Quem trabalha aqui</h2>
+        ${s.agentes.map((a) => `<div class="agente"><h3>${esc(a.nome)} ${a.comando ? `<span class="cmd">${esc(a.comando)}</span>` : ''}</h3><div class="muted" style="font-size:14px">${esc(a.descricao)}</div></div>`).join('')}
+        <h2 style="margin-top:18px">Como pedir</h2>
+        ${s.exemplos.map((e) => `<div style="margin:6px 0"><span class="cmd">${esc(e)}</span></div>`).join('')}
+      </div>
+      <div class="grid" style="align-content:start">
+        <div class="card">
+          <h2>Acrescentar informação</h2>
+          <p class="faint" style="margin-top:-6px">Escreva do seu jeito ou mande um documento (PDF, Word, foto, planilha). A equipe organiza no lugar certo.</p>
+          <textarea id="info-txt" placeholder="Ex.: Financiamos pelo Santander e BV, entrada mínima de 20%. Aceitamos moto na troca."></textarea>
+          <div class="row" style="margin-top:10px">
+            <button class="btn pri" id="info-ok">Salvar informação</button>
+            <label class="btn" style="margin:0">Enviar documento<input type="file" id="info-arq" class="hidden" multiple></label>
+          </div>
+        </div>
+        <div class="card">
+          <h2>O que este setor usa da base</h2>
+          ${arqs.map((a) => `<div class="row spread" style="margin:6px 0"><a href="#/base" data-abrir="${esc(a.nome)}">${esc(a.titulo)}</a>${a.pendentes ? `<span class="badge warn">${a.pendentes} a confirmar</span>` : '<span class="badge ok">completo</span>'}</div>`).join('')}
+        </div>
+      </div>
+    </div>
+    ${pend.length ? `<h2 style="margin-top:26px">Falta confirmar (${pend.length})</h2><div class="card">${pend.slice(0, 8).map(pendItem).join('')}${pend.length > 8 ? `<details><summary class="muted" style="cursor:pointer;margin-top:8px">Ver os outros ${pend.length - 8}</summary>${pend.slice(8).map(pendItem).join('')}</details>` : ''}</div>` : ''}
+    ${rec.length ? `<h2 style="margin-top:26px">Trabalhos deste setor</h2><div class="card">${recentes(rec)}</div>` : ''}`;
+  $('#info-ok').addEventListener('click', ocupado(async () => {
+    await api('POST', '/api/informacao', { setor: s.nome, texto: $('#info-txt').value });
+    $('#info-txt').value = ''; toast('Salvo. A equipe incorpora na base na próxima conversa.'); carregarVisao();
+  }));
+  $('#info-arq').addEventListener('change', ocupado(async (ev) => {
+    for (const f of ev.target.files) await api('POST', `/api/upload?nome=${encodeURIComponent(f.name)}&setor=${encodeURIComponent(s.nome)}`, null, f);
+    toast(`${ev.target.files.length} documento(s) enviado(s). A equipe lê na próxima conversa.`); ev.target.value = '';
+  }));
+  ligarPendencias();
+  document.querySelectorAll('[data-abrir]').forEach((a) => a.addEventListener('click', () => sessionStorage.setItem('abrir', a.dataset.abrir)));
+}
+
+function pendItem(i) {
+  const limpo = i.texto.replace(/⚠ A CONFIRMAR/g, '').replace(/\*\*|`/g, '').replace(/^[-#*\s|]+|[|\s]+$/g, '').replace(/\s*\|\s*/g, ' · ').replace(/(· )+—?\s*$/, '').replace(/\s{2,}/g, ' ').slice(0, 220);
+  return `<div class="pend"><div class="t"><b>${esc(i.arquivo.replace(/^\d{2}-|\.md$/g, '').replace(/-/g, ' '))}</b> · ${esc(limpo)}</div>
+    <div class="row" style="margin-top:6px"><input placeholder="Sua resposta" data-pend='${esc(JSON.stringify({ arquivo: i.arquivo, linha: i.linha, item: i.texto.slice(0, 300) }))}' style="flex:1;min-width:200px"><button class="btn sm" data-resp>Responder</button></div></div>`;
+}
+function ligarPendencias() {
+  document.querySelectorAll('[data-resp]').forEach((b) => b.addEventListener('click', ocupado(async () => {
+    const inp = b.previousElementSibling;
+    await api('POST', '/api/pendencia', { ...JSON.parse(inp.dataset.pend), resposta: inp.value });
+    b.closest('.pend').innerHTML = `<div class="t">✓ Resposta enviada: ${esc(inp.value)}</div>`;
+    toast('Resposta salva. O Claude confirma o item na base na próxima conversa.');
+  })));
+}
+
+// ---------- base ----------
+async function vBase() {
+  const b = await api('GET', '/api/conhecimento');
+  await carregarVisao();
+  let atual = sessionStorage.getItem('abrir') || b.arquivos.find((a) => a.pendentes)?.nome || b.arquivos[0]?.nome;
+  sessionStorage.removeItem('abrir');
+  if (!b.arquivos.some((a) => a.nome === atual)) atual = b.arquivos[0]?.nome;
+  const doc = () => b.arquivos.find((a) => a.nome === atual);
+  const desenhar = () => {
+    const d = doc();
+    $('#main').innerHTML = `
+      <h1>Base da loja</h1>
+      <p class="sub">Tudo o que a equipe sabe da VM. O marketing e a Vitória (WhatsApp) só usam o que está aqui, e nada marcado "⚠ A CONFIRMAR".</p>
+      <div class="grid" style="grid-template-columns:260px 1fr;align-items:start">
+        <div class="card">
+          ${b.arquivos.map((a) => `<div class="row spread" style="margin:4px 0"><a href="javascript:void 0" data-doc="${esc(a.nome)}" style="${a.nome === atual ? 'font-weight:700' : ''}">${esc(a.titulo)}</a>${a.pendentes ? `<span class="cont">${a.pendentes}</span>` : ''}</div>`).join('')}
+          ${b.recebidos.length ? `<h3 style="margin-top:14px">Documentos recebidos</h3>${b.recebidos.map((r) => `<div class="faint">${esc(r)}</div>`).join('')}` : ''}
+        </div>
+        <div class="grid">
+          ${d.itens.length ? `<div class="card"><h2>Falta confirmar neste arquivo</h2>${d.itens.map((i) => pendItem({ ...i, arquivo: d.nome })).join('')}</div>` : ''}
+          <div class="card">
+            <div class="row spread"><h2 style="margin:0">${esc(d.titulo)}</h2>${d.gerado ? '<span class="badge">gerado pelo estoque · só leitura</span>' : d.nome.startsWith('00-') ? '<span class="badge">guia</span>' : '<button class="btn pri sm" id="b-salvar">Salvar</button>'}</div>
+            <p class="faint">${esc(d.nome)}${d.gerado ? ' · mude os carros em Carros ou com /estoque' : ''}</p>
+            <textarea class="editor" id="b-texto" ${d.gerado || d.nome.startsWith('00-') ? 'readonly' : ''}>${esc(d.conteudo)}</textarea>
+          </div>
+        </div>
+      </div>`;
+    document.querySelectorAll('[data-doc]').forEach((a) => a.addEventListener('click', () => { atual = a.dataset.doc; desenhar(); }));
+    $('#b-salvar')?.addEventListener('click', ocupado(async () => { await api('PUT', `/api/conhecimento/${encodeURIComponent(d.nome)}`, { conteudo: $('#b-texto').value }); d.conteudo = $('#b-texto').value; toast('Salvo. Vale para a equipe e para o WhatsApp a partir de agora.'); }));
+    ligarPendencias();
+  };
+  desenhar();
+}
+
+// ---------- carros ----------
+async function vCarros() {
+  const e = await api('GET', '/api/estoque');
+  const ordem = { disponivel: 0, reservado: 1, vendido: 2 };
+  const carros = e.carros.slice().sort((a, b) => ordem[a.status] - ordem[b.status] || (a.preco || 0) - (b.preco || 0));
+  $('#main').innerHTML = `
+    <h1>Carros</h1>
+    <p class="sub">O estoque que o WhatsApp e o marketing usam. Para cadastrar carro novo com fotos, use <span class="cmd">/estoque</span> no Claude Code. Aqui você muda preço e status rapidinho.</p>
+    <div class="card tabela"><table>
+      <thead><tr><th>Carro</th><th>Ano</th><th>Km</th><th>Preço</th><th>Status</th><th></th></tr></thead>
+      <tbody>${carros.map((c) => `<tr>
+        <td><b>${esc(c.marca)} ${esc(c.modelo)}</b><div class="faint">${esc(c.versao || '')}${c.a_confirmar ? ' · <span style="color:var(--warn)">dados a conferir</span>' : ''}</div></td>
+        <td>${c.ano_fab}/${c.ano_modelo}</td><td>${c.km?.toLocaleString('pt-BR') ?? '—'}</td>
+        <td><input value="${c.preco ?? ''}" data-preco="${esc(c.id)}" style="width:110px"></td>
+        <td><select data-status="${esc(c.id)}">${['disponivel', 'reservado', 'vendido'].map((s) => `<option value="${s}" ${c.status === s ? 'selected' : ''}>${{ disponivel: 'Disponível', reservado: 'Reservado', vendido: 'Vendido' }[s]}</option>`).join('')}</select></td>
+        <td><button class="btn sm" data-salvar="${esc(c.id)}">Salvar</button></td></tr>`).join('')}</tbody>
+    </table></div>
+    <p class="faint">Atualizado em ${esc(e.atualizado_em)}. ${esc(e.fonte || '')}</p>`;
+  document.querySelectorAll('[data-salvar]').forEach((b) => b.addEventListener('click', ocupado(async () => {
+    const id = b.dataset.salvar;
+    const c = await api('POST', `/api/estoque/${encodeURIComponent(id)}`, { preco: $(`[data-preco="${id}"]`).value, status: $(`[data-status="${id}"]`).value });
+    toast(c.status === 'vendido' ? 'Vendido! No Claude Code, a equipe vai oferecer o post de entrega de chave.' : 'Salvo. O WhatsApp já sabe.');
+  })));
+}
+
+// ---------- publicações ----------
+async function vPublicacoes() {
+  const f = await api('GET', '/api/fila');
+  const rot = { agendado: ['warn', 'na fila'], agendado_meta: ['acc', 'agendado na Meta'], publicado: ['ok', 'publicado'], erro: ['err', 'erro'], cancelado: ['', 'cancelado'] };
+  $('#main').innerHTML = `
+    <h1>Publicações</h1>
+    <p class="sub">O que está agendado no Instagram e no Facebook. Para agendar, cancelar ou mudar horário, use <span class="cmd">/agendar</span> no Claude Code.</p>
+    <div class="card tabela">${f.length ? `<table><thead><tr><th>Quando</th><th>Tipo</th><th>Redes</th><th>Legenda</th><th>Situação</th></tr></thead><tbody>
+      ${f.slice().reverse().map((i) => `<tr><td>${quando(i.quando)}</td><td>${esc(i.tipo)}</td><td>${esc(i.redes.join(', '))}</td><td class="muted">${esc(i.legenda.slice(0, 70))}${i.erros?.length ? `<div class="faint" style="color:var(--err)">${esc(i.erros.at(-1))}</div>` : ''}${i.resultado?.instagram_link ? `<div><a href="${esc(i.resultado.instagram_link)}" target="_blank">ver no Instagram</a></div>` : ''}</td><td><span class="badge ${rot[i.status]?.[0] || ''}">${rot[i.status]?.[1] || esc(i.status)}</span></td></tr>`).join('')}
+      </tbody></table>` : '<div class="vazio">Nenhuma publicação agendada ainda.</div>'}</div>`;
+}
+
+// ---------- tarefas ----------
+async function vTarefas() {
+  const t = await api('GET', '/api/tarefas');
+  const at = t.ativas;
+  const desc = (q) => q.tipo === 'inicio' ? 'quando o computador liga' : q.tipo === 'minutos' ? `a cada ${q.a_cada} min` : q.tipo === 'mensal' ? `todo dia ${q.dia_do_mes} às ${q.hora}` : `${q.dias.join(', ')} às ${q.hora}`;
+  const card = (x, sistema) => {
+    const ligada = at[x.id];
+    const q = ligada?.quando || x.quando || x.padrao;
+    return `<div class="card"><div class="row spread"><h3 style="margin:0">${esc(x.nome)}</h3><span class="badge ${ligada ? 'ok' : ''}">${ligada ? 'ligada' : 'desligada'}</span></div>
+      <p class="muted" style="font-size:14px">${esc(x.explicacao)}</p>
+      <div class="faint">${desc(q)}</div>
+      ${!sistema && q.hora ? `<div class="row" style="margin-top:8px"><input type="time" value="${q.hora}" data-hora="${x.id}" style="width:120px">${q.dias ? `<input value="${q.dias.join(',')}" data-dias="${x.id}" style="width:200px" title="Dias: DOM,SEG,TER,QUA,QUI,SEX,SAB">` : ''}</div>` : ''}
+      <div class="row" style="margin-top:10px"><button class="btn sm ${ligada ? '' : 'pri'}" data-tarefa="${x.id}" data-acao="${ligada ? 'desligar' : 'ligar'}">${ligada ? 'Desligar' : 'Ligar'}</button></div></div>`;
+  };
+  $('#main').innerHTML = `
+    <h1>Tarefas programadas</h1>
+    <p class="sub">Coisas que a equipe faz sozinha, no horário marcado, enquanto o computador estiver ligado. Os resultados aparecem em Trabalhos recentes. Nada é publicado ou enviado sem você.</p>
+    <h2>Sugestões</h2><div class="grid g2">${(t.catalogo.sugestoes || []).map((x) => card(x)).join('')}</div>
+    ${Object.entries(at).filter(([k]) => ![...(t.catalogo.sugestoes || []), ...(t.catalogo.sistema || [])].some((x) => x.id === k)).map(([k, v]) => card({ id: k, nome: v.nome, explicacao: 'Tarefa criada por você.', padrao: v.quando })).join('')}
+    <h2 style="margin-top:24px">Do sistema</h2><div class="grid g2">${(t.catalogo.sistema || []).map((x) => card(x, true)).join('')}</div>
+    <p class="faint" style="margin-top:16px">Quer uma tarefa diferente? No Claude Code: <span class="cmd">/tarefas</span> e descreva o que quer.</p>`;
+  document.querySelectorAll('[data-tarefa]').forEach((b) => b.addEventListener('click', ocupado(async () => {
+    const id = b.dataset.tarefa;
+    const r = await api('POST', `/api/tarefas/${id}`, { acao: b.dataset.acao, hora: $(`[data-hora="${id}"]`)?.value, dias: $(`[data-dias="${id}"]`)?.value });
+    toast(r.detalhe || 'Feito'); vTarefas();
+  })));
+}
+
+// ---------- conexões ----------
+async function vConexoes() {
+  const c = await api('GET', '/api/conexoes');
+  $('#main').innerHTML = `
+    <h1>Conexões</h1>
+    <p class="sub">Senhas e chaves ficam só neste computador. Cole aqui, nunca no chat.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h2>Instagram e Facebook (Meta)</h2>
+        ${c.meta.page_id ? `<div class="ok-box">Conectado: <b>${esc(c.meta.pagina || c.meta.page_id)}</b>${c.meta.instagram ? ` · Instagram <b>@${esc(c.meta.instagram)}</b>` : ' · <b>sem Instagram vinculado</b>'} · token ${esc(c.meta.token)}</div>` : '<div class="pend"><span class="t">Ainda não conectado. Sem isso, a equipe entrega as peças para você postar à mão.</span></div>'}
+        <details style="margin-top:10px" ${c.meta.page_id ? '' : 'open'}><summary style="cursor:pointer;font-weight:600">Conectar (passo a passo)</summary>
+          <ol class="muted" style="font-size:14px;padding-left:18px">
+            <li>O Instagram da loja precisa ser <b>profissional</b> e vinculado à Página do Facebook da loja.</li>
+            <li>Em <b>developers.facebook.com</b> → Meus apps → Criar app (tipo Empresa). Guarde o <b>ID do app</b> e a <b>Chave secreta</b> (Configurações → Básico).</li>
+            <li>Abra o <b>Explorador da Graph API</b>, escolha o app, clique em <b>Gerar token de acesso</b> e marque: pages_show_list, pages_read_engagement, pages_manage_posts, instagram_basic, instagram_content_publish, instagram_manage_insights, business_management.</li>
+            <li>Cole o token, o ID e a chave abaixo. O painel troca por um token que não vence.</li>
+          </ol>
+          <label>Token de acesso</label><input id="m-token" type="password" autocomplete="off">
+          <div class="grid g2"><div><label>ID do app</label><input id="m-app"></div><div><label>Chave secreta do app</label><input id="m-sec" type="password" autocomplete="off"></div></div>
+          <div class="row" style="margin-top:12px"><button class="btn pri" id="m-ok">Conectar</button></div>
+          <div id="m-res" style="margin-top:10px"></div>
+        </details>
+      </div>
+      <div class="card">
+        <h2>WhatsApp (WA-AKG)</h2>
+        ${!c.whatsapp.instalado ? '<div class="pend"><span class="t">Ainda não instalado. No Claude Code: <span class="cmd">/atendimento</span>.</span></div>' :
+          c.whatsapp.chave ? `<div class="ok-box">Chave do WA-AKG salva (${esc(c.whatsapp.chave)}).</div>` : '<div class="pend"><span class="t">Falta a chave do WA-AKG.</span></div>'}
+        <ol class="muted" style="font-size:14px;padding-left:18px">
+          <li>Abra <a href="http://localhost:3000" target="_blank">http://localhost:3000</a> e entre com o login que o Claude mostrou na instalação.</li>
+          <li>Settings → API Keys → criar uma chave (começa com <b>wag_</b>).</li>
+          <li>Cole abaixo. Depois o QR code fica no <a href="http://localhost:3100" target="_blank">painel do atendimento</a> → WhatsApp.</li>
+        </ol>
+        <label>Chave do WA-AKG</label><input id="w-chave" type="password" autocomplete="off" placeholder="wag_...">
+        <div class="row" style="margin-top:12px"><button class="btn pri" id="w-ok">Salvar chave</button><a class="btn" href="http://localhost:3100" target="_blank">Abrir painel do atendimento</a></div>
+      </div>
+    </div>`;
+  $('#w-ok').addEventListener('click', ocupado(async () => { const r = await api('POST', '/api/conexoes/waakg', { chave: $('#w-chave').value }); toast(r.aviso); vConexoes(); }));
+  $('#m-ok')?.addEventListener('click', ocupado(async () => {
+    const r = await api('POST', '/api/meta/token', { token: $('#m-token').value, app_id: $('#m-app').value, app_secret: $('#m-sec').value });
+    $('#m-res').innerHTML = `<label>Qual é a Página da loja?</label>${r.paginas.map((p) => `<div class="row" style="margin:6px 0"><button class="btn sm" data-pag="${esc(p.id)}">Usar esta</button><b>${esc(p.nome)}</b><span class="faint">${p.instagram ? '@' + esc(p.instagram) : 'sem Instagram'}</span></div>`).join('')}`;
+    document.querySelectorAll('[data-pag]').forEach((b) => b.addEventListener('click', ocupado(async () => {
+      const x = await api('POST', '/api/meta/pagina', { page_id: b.dataset.pag });
+      toast(`Conectado: ${x.pagina}${x.instagram ? ' · @' + x.instagram : ''}`); if (x.aviso) setTimeout(() => toast(x.aviso), 4000); vConexoes();
+    })));
+  }));
+}
+
+// ---------- perguntar ----------
+$('#p-abrir').addEventListener('click', () => { $('#p-painel').classList.toggle('hidden'); $('#p-texto').focus(); });
+$('#p-fechar').addEventListener('click', () => $('#p-painel').classList.add('hidden'));
+$('#p-enviar').addEventListener('click', ocupado(async () => {
+  $('#p-status').textContent = 'A equipe está lendo a base… (até 1 minuto)'; $('#p-resp').textContent = '';
+  try { const r = await api('POST', '/api/perguntar', { pergunta: $('#p-texto').value }); $('#p-resp').textContent = r.resposta; }
+  finally { $('#p-status').textContent = ''; }
+}));
+
+rotear();
+</script>
+</body>
+</html>

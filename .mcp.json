@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "meta-publicador": {
+      "command": "node",
+      "args": ["meta/servidor-mcp.mjs"]
+    },
+    "meta-ads": {
+      "type": "http",
+      "url": "https://mcp.facebook.com/ads"
+    }
+  }
+}

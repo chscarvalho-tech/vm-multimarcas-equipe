@@ -1,0 +1,32 @@
+{
+  "enabledMcpjsonServers": ["meta-publicador", "meta-ads"],
+  "permissions": {
+    "allow": [
+      "Bash(node ferramentas/*)",
+      "Bash(node painel/*)",
+      "Bash(node meta/processar-fila.mjs*)",
+      "Bash(node video/ferramentas/*)",
+      "Bash(npx remotion still *)",
+      "Bash(npx remotion render *)",
+      "Bash(npx remotion ffprobe *)",
+      "Bash(node atendimento/cli.js *)",
+      "Bash(node cli.js *)",
+      "mcp__meta-publicador__status_conexao",
+      "mcp__meta-publicador__listar_agendados",
+      "mcp__meta-publicador__resultados_recentes"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./atendimento/.env)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/ferramentas/pendencias.mjs\" --hook" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+node_modules/
+.env
+.instalacao.json
+atendimento/.env
+atendimento/data/
+meta/fila/*.json
+!meta/fila/.manter
+video/motor/
+video/videos/*/
+!video/videos/.manter
+marketing/*/
+tarefas/registros/*.log
+.wa-akg/
+*.log
+.DS_Store
+
+# dados da loja (nunca no repositório)
+admin/carros-custos.csv
+admin/clientes.csv
+admin/relatorios/*.md
+tarefas/ativas.json
+ferramentas/bin/
+estoque/anuncios/
+painel/novidades.json
+painel/resumo.json
